@@ -1,0 +1,15 @@
+{
+    "evaluation_method": "Manual comparison of stored diagnostic explanations",
+    "scenarios": [
+        {"report_id": 45, "scenario": "HTTP", "improved": true},
+        {"report_id": 46, "scenario": "DNS", "improved": false},
+        {"report_id": 47, "scenario": "SSH", "improved": true},
+        {"report_id": 48, "scenario": "Network", "improved": false},
+        {"report_id": 49, "scenario": "ICMP", "improved": false}
+    ],
+    "total_scenarios": 5,
+    "improved_explanations": 2,
+    "unchanged_explanations": 3,
+    "improvement_rate_percent": 40,
+    "limitation": "Small laboratory sample and non-independent assessment. Greater specificity does not guarantee exact root-cause identification."
+}

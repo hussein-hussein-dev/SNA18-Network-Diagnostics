@@ -1,0 +1,84 @@
+{
+    "measurements": {
+        "basic": [
+            {
+                "trial": 1,
+                "duration": 6.83,
+                "bytes": 1682,
+                "packets": 19
+            },
+            {
+                "trial": 2,
+                "duration": 6.39,
+                "bytes": 1682,
+                "packets": 19
+            },
+            {
+                "trial": 3,
+                "duration": 6.48,
+                "bytes": 1616,
+                "packets": 18
+            },
+            {
+                "trial": 4,
+                "duration": 6.37,
+                "bytes": 1616,
+                "packets": 18
+            },
+            {
+                "trial": 5,
+                "duration": 6.23,
+                "bytes": 1616,
+                "packets": 19
+            }
+        ],
+        "full": [
+            {
+                "trial": 1,
+                "duration": 24.22,
+                "bytes": 11160,
+                "packets": 85
+            },
+            {
+                "trial": 2,
+                "duration": 23.58,
+                "bytes": 12674,
+                "packets": 86
+            },
+            {
+                "trial": 3,
+                "duration": 23.54,
+                "bytes": 12620,
+                "packets": 85
+            },
+            {
+                "trial": 4,
+                "duration": 23.96,
+                "bytes": 12740,
+                "packets": 87
+            },
+            {
+                "trial": 5,
+                "duration": 23.0,
+                "bytes": 12554,
+                "packets": 84
+            }
+        ]
+    },
+    "summary": {
+        "basic": {
+            "trials": 5,
+            "average_seconds": 6.46,
+            "standard_deviation": 0.23,
+            "average_bytes": 1642.4,
+            "average_packets": 18.6
+        },
+        "full": {
+            "trials": 5,
+            "average_seconds": 23.66,
+            "standard_deviation": 0.46,
+            "average_bytes": 12349.6,
+            "average_packets": 85.4
+        }
+    }
+}

@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Database
+*.db
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Logs
+logs/
+*.log
+
+# Backups
+*.bak
+*.backup
+*.tar.gz
+*.zip
+
+# Editor
+.vscode/
+# Local infrastructure evidence
+documentation/*evidence*.txt
+documentation/final_deployment_validation.txt
+# Local test reports
+/*_test_results.txt
+/deployment_verification.txt
+# Local diagnostic reports
+/adaptive_live_validation.json
+/baseline_basic.json
+/cli_test.json
+/documentation/manual_fault_comparison.json
+/documentation/research_analysis.json
+/extended_test.json
+/final_evaluation.json
+/manual_comparison_automated.json

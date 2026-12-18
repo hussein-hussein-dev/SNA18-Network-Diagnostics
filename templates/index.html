@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNA-18 | Network Intelligence</title>
+
+<style>
+:root{
+--bg:#080f1e;
+--panel:#111c30;
+--border:#24344c;
+--text:#e2e8f0;
+--muted:#94a3b8;
+--blue:#38bdf8;
+--green:#34d399;
+--red:#fb7185;
+--yellow:#fbbf24;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+}
+
+header{
+padding:24px 5%;
+background:#0c1628;
+border-bottom:1px solid var(--border);
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:20px;
+}
+
+h1{margin:0;font-size:26px;color:var(--blue)}
+h2{font-size:19px;margin:0 0 18px}
+h3{font-size:15px;margin:0 0 12px}
+p{color:var(--muted);line-height:1.6}
+small{color:var(--muted)}
+
+nav{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+nav a{
+color:var(--muted);
+text-decoration:none;
+font-size:13px;
+}
+
+nav a:hover{color:var(--blue)}
+
+main{
+max-width:1400px;
+margin:auto;
+padding:30px;
+}
+
+section{margin-bottom:32px}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:16px;
+}
+
+.card{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:14px;
+padding:20px;
+min-width:0;
+}
+
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:20px;
+margin-bottom:22px;
+}
+
+.label{
+color:var(--muted);
+font-size:12px;
+letter-spacing:1px;
+text-transform:uppercase;
+}
+
+.value{
+font-size:30px;
+font-weight:bold;
+margin:12px 0;
+}
+
+.ok{color:var(--green)}
+.fail{color:var(--red)}
+.warn{color:var(--yellow)}
+.blue{color:var(--blue)}
+
+button{
+background:#0284c7;
+color:white;
+padding:14px 24px;
+border:0;
+border-radius:9px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{background:#0369a1}
+button:disabled{opacity:.5;cursor:wait}
+
+.topology{
+text-align:center;
+padding:25px;
+}
+
+.switch{
+display:inline-block;
+background:#12304a;
+border:1px solid var(--blue);
+border-radius:12px;
+padding:18px 40px;
+}
+
+.switch strong{color:var(--blue)}
+
+.connector{
+height:30px;
+width:2px;
+background:#475569;
+margin:auto;
+}
+
+.nodes{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.node{
+background:#0b1425;
+border:1px solid var(--border);
+border-radius:12px;
+padding:20px 8px;
+}
+
+.node.healthy{border-color:var(--green)}
+.node.degraded{border-color:var(--red)}
+
+.server-icon{
+font-size:30px;
+margin-bottom:12px;
+}
+
+.bar{
+background:#24344c;
+height:8px;
+border-radius:8px;
+overflow:hidden;
+margin:12px 0;
+}
+
+.bar-fill{
+height:100%;
+background:var(--blue);
+border-radius:8px;
+}
+
+pre{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+font-size:12px;
+line-height:1.6;
+color:var(--muted);
+background:#080f1e;
+padding:14px;
+border-radius:8px;
+max-height:300px;
+overflow:auto;
+}
+
+details{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:10px;
+padding:16px;
+margin-bottom:10px;
+}
+
+summary{
+cursor:pointer;
+font-weight:bold;
+color:var(--blue);
+}
+
+.issue{
+border-left:4px solid var(--yellow);
+margin-bottom:15px;
+}
+
+.issue.critical{border-left-color:var(--red)}
+
+.issue p{margin:8px 0}
+.issue strong{color:var(--text)}
+
+.table-wrap{overflow-x:auto}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+text-align:left;
+padding:14px;
+border-bottom:1px solid var(--border);
+font-size:13px;
+}
+
+th{color:var(--muted)}
+
+footer{
+text-align:center;
+color:var(--muted);
+font-size:12px;
+padding:25px;
+border-top:1px solid var(--border);
+}
+
+@media(max-width:650px){
+main{padding:15px}
+.nodes{grid-template-columns:1fr}
+.value{font-size:24px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>
+<h1>SNA-18</h1>
+<small>NETWORK INTELLIGENCE PLATFORM</small>
+</div>
+
+<nav>
+<a href="#overview">Overview</a>
+<a href="#topology">Topology</a>
+<a href="#performance">Performance</a>
+<a href="#advanced">Diagnostics</a>
+<a href="#analysis">Analysis</a>
+<a href="#history-section">History</a>
+</nav>
+</header>
+
+<main>
+
+<section id="overview">
+
+<div class="hero">
+<div>
+<h2>Infrastructure Overview</h2>
+<small>Linux Network Monitoring & Diagnostic System</small>
+</div>
+
+<button id="btn" onclick="run()">
+Run Full Diagnostics
+</button>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="label">System Status</div>
+<div class="value blue" id="status">READY</div>
+<small>Infrastructure health</small>
+</div>
+
+<div class="card">
+<div class="label">Passed Checks</div>
+<div class="value ok" id="passed">--</div>
+<small>Basic diagnostic checks</small>
+</div>
+
+<div class="card">
+<div class="label">Failed Checks</div>
+<div class="value fail" id="failed">--</div>
+<small>Basic check failures</small>
+</div>
+
+<div class="card">
+<div class="label">Detected Issues</div>
+<div class="value warn" id="issue-count">--</div>
+<small>Diagnostic engine findings</small>
+</div>
+
+<div class="card">
+<div class="label">Scan Duration</div>
+<div class="value" id="duration">--</div>
+<small>Total execution time</small>
+</div>
+
+</div>
+
+<p id="message" role="status"></p>
+</section>
+
+<section id="topology">
+<h2>Network Topology</h2>
+
+<div class="card topology">
+
+<div class="switch">
+<strong id="network-name">SNA-NET</strong>
+<p id="subnet">192.168.50.0/24</p>
+<small>VirtualBox Internal Network</small>
+</div>
+
+<div class="connector"></div>
+
+<div class="nodes" id="nodes">
+<p>Loading topology...</p>
+</div>
+
+<p>Configured topology with diagnostic status</p>
+
+</div>
+</section>
+
+<section id="performance">
+<h2>Network Performance</h2>
+<div class="grid" id="metrics">
+<div class="card">Run diagnostics to display metrics.</div>
+</div>
+</section>
+
+<section id="basic">
+<h2>Basic Diagnostic Checks</h2>
+<div class="grid" id="results">
+<div class="card">Waiting for scan.</div>
+</div>
+</section>
+
+<section id="analysis">
+<h2>Explainable Diagnostic Engine</h2>
+<div id="issues">
+<div class="card">
+No scan performed yet.
+</div>
+</div>
+</section>
+
+<section id="advanced">
+<h2>Advanced Network Diagnostics</h2>
+<div id="advanced-results">
+<div class="card">
+Run a scan to collect advanced evidence.
+</div>
+</div>
+</section>
+
+<section id="history-section">
+<h2>Scan History</h2>
+
+<div class="card table-wrap">
+<table>
+<thead>
+<tr>
+<th>Date & Time</th>
+<th>Status</th>
+<th>Duration</th>
+<th>Issues</th>
+</tr>
+</thead>
+<tbody id="history"></tbody>
+</table>
+</div>
+</section>
+
+</main>
+
+<footer>
+SNA-18 | Linux Infrastructure Monitoring System
+<br>
+Network Diagnostics & Explainable Analysis
+</footer>
+
+<script>
+
+const el = id => document.getElementById(id);
+
+function element(tag, text, cls=""){
+    const node = document.createElement(tag);
+    node.textContent = text;
+    node.className = cls;
+    return node;
+}
+
+function card(){
+    const div = document.createElement("div");
+    div.className = "card";
+    return div;
+}
+
+async function api(url, options={}){
+    const response = await fetch(url, options);
+
+    if(response.status === 401){
+        throw Error("Authentication required.");
+    }
+
+    if(response.status === 403){
+        throw Error("Administrator permission required.");
+    }
+
+    if(!response.ok){
+        throw Error("Request failed: " + response.status);
+    }
+
+    return response.json();
+}
+
+async function loadTopology(){
+
+    try{
+
+        const data = await api("/api/topology");
+
+        el("network-name").textContent = data.network;
+        el("subnet").textContent = data.subnet;
+
+        el("nodes").replaceChildren();
+
+        data.nodes.forEach(server => {
+
+            const node = document.createElement("div");
+
+            node.className = "node";
+            node.id = "node-" + server.id;
+
+            node.append(
+                element("div", "▤", "server-icon blue"),
+                element("h3", server.id + " SERVER"),
+                element("p", server.ip),
+                element(
+                    "small",
+                    server.service + " / Port " + server.port
+                )
+            );
+
+            const status = element("p", "NOT TESTED");
+            status.id = "node-status-" + server.id;
+
+            node.append(status);
+            el("nodes").append(node);
+
+        });
+
+    }catch(e){
+        el("nodes").textContent = e.message;
+    }
+}
+
+function updateTopology(results){
+
+    const services = {
+        WEB:"HTTP",
+        DNS:"DNS",
+        SSH:"SSH"
+    };
+
+    Object.entries(services).forEach(([server, service]) => {
+
+        const node = el("node-" + server);
+        const status = el("node-status-" + server);
+
+        if(!node || !status) return;
+
+        const healthy =
+            results[server + "_PING"]?.ok &&
+            results[service]?.ok;
+
+        node.className =
+            "node " + (healthy ? "healthy" : "degraded");
+
+        status.textContent =
+            healthy ? "OPERATIONAL" : "DEGRADED";
+
+        status.className = healthy ? "ok" : "fail";
+
+    });
+}
+
+function showMetrics(advanced){
+
+    el("metrics").replaceChildren();
+
+    Object.entries(advanced.latency || {}).forEach(
+        ([server, data]) => {
+
+        const box = card();
+
+        const latency = data.average_latency;
+        const loss = data.packet_loss;
+
+        box.append(
+            element("h3", server + " SERVER"),
+            element("div", "Average Latency", "label"),
+            element(
+                "div",
+                latency == null ? "N/A" : latency + " ms",
+                "value blue"
+            )
+        );
+
+        const bar = document.createElement("div");
+        bar.className = "bar";
+
+        const fill = document.createElement("div");
+        fill.className = "bar-fill";
+
+        fill.style.width =
+            Math.min(100, Math.max(0, (latency || 0) / 50 * 100))
+            + "%";
+
+        bar.append(fill);
+        box.append(bar);
+
+        box.append(
+            element("small", "Latency scale: 0–50 ms"),
+            element(
+                "p",
+                "Packet Loss: " +
+                (loss == null ? "N/A" : loss + "%"),
+                loss == null ? "warn" : loss === 0 ? "ok" : "fail"
+            ),
+            element(
+                "p",
+                "Minimum: " +
+                (data.minimum_latency ?? "N/A") + " ms"
+            ),
+            element(
+                "p",
+                "Maximum: " +
+                (data.maximum_latency ?? "N/A") + " ms"
+            ),
+            element(
+                "p",
+                "RTT Variation: " +
+                (data.latency_variation ?? "N/A") + " ms"
+            )
+        );
+
+        el("metrics").append(box);
+
+    });
+}
+
+function showBasic(results){
+
+    el("results").replaceChildren();
+
+    Object.entries(results).forEach(([name, data]) => {
+
+        const box = card();
+
+        box.append(
+            element("h3", name),
+            element(
+                "p",
+                data.ok ? "PASS" : "FAIL",
+                data.ok ? "ok" : "fail"
+            ),
+            element("pre", data.evidence)
+        );
+
+        el("results").append(box);
+
+    });
+}
+
+function showIssues(issues){
+
+    el("issues").replaceChildren();
+
+    if(!issues.length){
+
+        const box = card();
+
+        box.append(
+            element("h3", "No issues detected", "ok"),
+            element(
+                "p",
+                "The diagnostic engine found no matching fault conditions."
+            )
+        );
+
+        el("issues").append(box);
+        return;
+    }
+
+    issues.forEach(issue => {
+
+        const box = card();
+
+        box.classList.add("issue");
+
+        if(issue.severity === "CRITICAL"){
+            box.classList.add("critical");
+        }
+
+        box.append(
+            element(
+                "h3",
+                issue.server + " | " +
+                (issue.severity || "WARNING"),
+                "warn"
+            ),
+            element("h3", issue.cause),
+            element(
+                "p",
+                "Category: " + (issue.category || "General")
+            ),
+            element(
+                "p",
+                "Explanation: " + (issue.explanation || "N/A")
+            ),
+            element(
+                "p",
+                "Recommendation: " + issue.recommendation
+            ),
+            element(
+                "h3",
+                "Next Best Test",
+                "blue"
+            ),
+            element(
+                "p",
+                issue.next_best_test || "N/A"
+            )
+        );
+
+        const details = document.createElement("details");
+
+        details.append(
+            element("summary", "View supporting evidence"),
+            element(
+                "pre",
+                JSON.stringify(issue.evidence || {}, null, 2)
+            )
+        );
+
+        if (issue.ranked_tests && issue.ranked_tests.length) {
+
+            const ranking = document.createElement("details");
+
+            ranking.append(
+                element("summary", "Adaptive Diagnostic Test Ranking"),
+                element(
+                    "p",
+                    "Method: Information Gain / Estimated Cost"
+                ),
+                element(
+                    "p",
+                    "Remaining causes: " +
+                    (issue.remaining_causes
+                        ? issue.remaining_causes.join(", ")
+                        : "All modeled causes")
+                )
+            );
+
+            if (issue.recommended_test) {
+                ranking.append(
+                    element("h3", "Recommended Adaptive Test", "blue"),
+                    element("p", issue.recommended_test.test)
+                );
+            }
+
+            issue.ranked_tests.forEach((test, index) => {
+                ranking.append(
+                    element(
+                        "p",
+                        (index + 1) + ". " + test.test +
+                        " | Gain: " + test.information_gain +
+                        " | Cost: " + test.estimated_cost +
+                        " | Score: " + test.score
+                    )
+                );
+            });
+
+            ranking.append(
+                element(
+                    "p",
+                    "Scores are based on modeled assumptions."
+                )
+            );
+
+            box.append(ranking);
+        }
+
+        box.append(details);
+        el("issues").append(box);
+
+    });
+}
+
+function showAdvanced(advanced){
+
+    el("advanced-results").replaceChildren();
+
+    const groups = {
+        interfaces:"Network Interfaces",
+        routing:"Routing Table",
+        dns_details:"DNS Query Details",
+        listening_services:"Local Listening Services",
+        neighbors:"Neighbor Discovery",
+        traceroute:"Traceroute Analysis",
+        host_routes:"Host Routes",
+        ports:"Nmap Port Analysis",
+        extended:"Extended Diagnostic Tools"
+    };
+
+    Object.entries(groups).forEach(([key, title]) => {
+
+        const data = advanced[key];
+
+        if(!data) return;
+
+        const details = document.createElement("details");
+
+        details.append(
+            element("summary", title)
+        );
+
+        if("evidence" in data){
+
+            details.append(
+                element(
+                    "p",
+                    data.ok ? "Command completed" : "Command failed",
+                    data.ok ? "ok" : "fail"
+                ),
+                element("pre", data.evidence)
+            );
+
+        }else{
+
+            Object.entries(data).forEach(([name, result]) => {
+
+                details.append(
+                    element("h3", name),
+                    element(
+                        "p",
+                        result.status === "ADMIN_REQUIRED"
+                            ? "Administrator authorization required"
+                            : result.ok
+                                ? "Command completed"
+                                : "Command failed",
+                        result.status === "ADMIN_REQUIRED"
+                            ? ""
+                            : result.ok ? "ok" : "fail"
+                    ),
+                    element("pre", result.evidence)
+                );
+
+            });
+        }
+
+        el("advanced-results").append(details);
+
+    });
+}
+
+async function history(){
+
+    try{
+
+        const data = await api("/api/history");
+
+        el("history").replaceChildren();
+
+        data.forEach(report => {
+
+            const row = el("history").insertRow();
+
+            row.insertCell().textContent =
+                new Date(report.created_at).toLocaleString();
+
+            const status = row.insertCell();
+
+            status.textContent = report.status;
+
+            status.className =
+                report.status === "HEALTHY" ? "ok" : "fail";
+
+            row.insertCell().textContent =
+                report.duration + " s";
+
+            row.insertCell().textContent =
+                report.issues?.length ?? "--";
+
+        });
+
+    }catch(e){
+        el("message").textContent = e.message;
+    }
+}
+
+async function run(){
+
+    el("btn").disabled = true;
+    el("btn").textContent = "Scanning...";
+    el("status").textContent = "SCANNING";
+    el("status").className = "value blue";
+
+    el("message").textContent =
+        "Collecting network evidence. Please wait...";
+
+    try{
+
+        const data = await api(
+            "/api/diagnose",
+            {method:"POST"}
+        );
+
+        el("status").textContent = data.status;
+
+        el("status").className =
+            "value " +
+            (data.status === "HEALTHY" ? "ok" : "fail");
+
+        el("passed").textContent = data.summary.passed;
+        el("failed").textContent = data.summary.failed;
+        el("issue-count").textContent = data.summary.issues;
+        el("duration").textContent = data.duration + " s";
+
+        showBasic(data.results);
+        showMetrics(data.advanced || {});
+        showIssues(data.issues || []);
+        showAdvanced(data.advanced || {});
+        updateTopology(data.results);
+
+        el("message").textContent =
+            "Scan completed at " +
+            new Date(data.created_at).toLocaleString();
+
+        await history();
+
+    }catch(e){
+
+        el("status").textContent = "ERROR";
+        el("status").className = "value fail";
+        el("message").textContent = e.message;
+
+    }finally{
+
+        el("btn").disabled = false;
+        el("btn").textContent = "Run Full Diagnostics";
+
+    }
+}
+
+loadTopology();
+history();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+{
+    "summary": {
+        "scenarios": 5,
+        "localization_accuracy_percent": 100.0,
+        "mean_basic_probe_count": 6,
+        "mean_full_probe_records": 30,
+        "mean_duration_seconds": 26.3,
+        "relevant_recommendations": 5,
+        "direct_confirmation_recommendations": 4
+    },
+    "scenarios": [
+        {
+            "report_id": 45,
+            "scenario": "HTTP service stopped",
+            "expected_server": "WEB",
+            "expected_category": "SERVICE",
+            "localization_correct": true,
+            "basic_probe_count": 6,
+            "advanced_probe_count": 17,
+            "extended_probe_count": 7,
+            "total_probe_records": 30,
+            "duration_seconds": 22.07,
+            "hypothesis": "Possible stopped service or rejected connection",
+            "explanation": "Host responds to ICMP but the expected TCP port is closed.",
+            "recommended_test": "Check service status",
+            "recommendation_relevant": true,
+            "direct_confirmation_test": true
+        },
+        {
+            "report_id": 46,
+            "scenario": "DNS service stopped",
+            "expected_server": "DNS",
+            "expected_category": "SERVICE",
+            "localization_correct": true,
+            "basic_probe_count": 6,
+            "advanced_probe_count": 17,
+            "extended_probe_count": 7,
+            "total_probe_records": 30,
+            "duration_seconds": 25.41,
+            "hypothesis": "Possible service or firewall failure",
+            "explanation": "Host responds to ICMP but the expected service failed.",
+            "recommended_test": "Check service status",
+            "recommendation_relevant": true,
+            "direct_confirmation_test": true
+        },
+        {
+            "report_id": 47,
+            "scenario": "SSH service stopped",
+            "expected_server": "SSH",
+            "expected_category": "SERVICE",
+            "localization_correct": true,
+            "basic_probe_count": 6,
+            "advanced_probe_count": 17,
+            "extended_probe_count": 7,
+            "total_probe_records": 30,
+            "duration_seconds": 22.32,
+            "hypothesis": "Possible stopped service or rejected connection",
+            "explanation": "Host responds to ICMP but the expected TCP port is closed.",
+            "recommended_test": "Check service status",
+            "recommendation_relevant": true,
+            "direct_confirmation_test": true
+        },
+        {
+            "report_id": 48,
+            "scenario": "SSH network interface disabled",
+            "expected_server": "SSH",
+            "expected_category": "CONNECTIVITY",
+            "localization_correct": true,
+            "basic_probe_count": 6,
+            "advanced_probe_count": 17,
+            "extended_probe_count": 7,
+            "total_probe_records": 30,
+            "duration_seconds": 34.61,
+            "hypothesis": "Possible host or network failure",
+            "explanation": "Both ICMP and service checks failed.",
+            "recommended_test": "Inspect host route",
+            "recommendation_relevant": true,
+            "direct_confirmation_test": false
+        },
+        {
+            "report_id": 49,
+            "scenario": "SSH ICMP replies disabled",
+            "expected_server": "SSH",
+            "expected_category": "ICMP",
+            "localization_correct": true,
+            "basic_probe_count": 6,
+            "advanced_probe_count": 17,
+            "extended_probe_count": 7,
+            "total_probe_records": 30,
+            "duration_seconds": 27.08,
+            "hypothesis": "Possible ICMP filtering",
+            "explanation": "Service is reachable despite failed ICMP requests.",
+            "recommended_test": "Check ICMP kernel settings",
+            "recommendation_relevant": true,
+            "direct_confirmation_test": true
+        }
+    ],
+    "failure_case_analysis": [
+        "Network interruption cannot uniquely distinguish host shutdown, link failure and routing failure.",
+        "A closed TCP port does not uniquely identify a stopped service.",
+        "ICMP suppression must not be confused with complete host unavailability.",
+        "DNS timeout may originate from service failure, network filtering or configuration problems."
+    ],
+    "limitations": [
+        "Probe counts represent stored probe records, not individual network packets.",
+        "Recommendation relevance is assessed by the project author using predefined expected tests.",
+        "No independent expert validation.",
+        "Recommendations were not executed in this replay.",
+        "No demonstrated reduction in executed probes.",
+        "Five selected laboratory scenarios only."
+    ]
+}

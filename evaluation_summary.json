@@ -1,0 +1,57 @@
+{
+    "scenarios": [
+        {
+            "report_id": 21,
+            "expected_server": "WEB",
+            "expected_category": "SERVICE",
+            "raw_failure_detected": true,
+            "without_advanced": true,
+            "full_engine": true,
+            "duration": 13.98,
+            "basic_checks": 6
+        },
+        {
+            "report_id": 23,
+            "expected_server": "DNS",
+            "expected_category": "SERVICE",
+            "raw_failure_detected": true,
+            "without_advanced": true,
+            "full_engine": true,
+            "duration": 17.14,
+            "basic_checks": 6
+        },
+        {
+            "report_id": 24,
+            "expected_server": "SSH",
+            "expected_category": "SERVICE",
+            "raw_failure_detected": true,
+            "without_advanced": true,
+            "full_engine": true,
+            "duration": 13.65,
+            "basic_checks": 6
+        },
+        {
+            "report_id": 36,
+            "expected_server": "SSH",
+            "expected_category": "CONNECTIVITY",
+            "raw_failure_detected": true,
+            "without_advanced": true,
+            "full_engine": true,
+            "duration": 21.6,
+            "basic_checks": 6
+        },
+        {
+            "report_id": 38,
+            "expected_server": "SSH",
+            "expected_category": "ICMP",
+            "raw_failure_detected": true,
+            "without_advanced": true,
+            "full_engine": true,
+            "duration": 17.83,
+            "basic_checks": 6
+        }
+    ],
+    "classification_accuracy_percent": 100,
+    "without_advanced_accuracy_percent": 100,
+    "average_duration_seconds": 16.84
+}

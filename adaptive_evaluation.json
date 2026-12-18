@@ -1,0 +1,156 @@
+[
+    {
+        "report_id": 45,
+        "server": "WEB",
+        "category": "SERVICE",
+        "remaining_causes": [
+            "Stopped service",
+            "Firewall filtering"
+        ],
+        "recommended_test": {
+            "test": "Check service status",
+            "information_gain": 1.0,
+            "estimated_cost": 1,
+            "score": 1.0
+        },
+        "ranked_tests": [
+            {
+                "test": "Check service status",
+                "information_gain": 1.0,
+                "estimated_cost": 1,
+                "score": 1.0
+            },
+            {
+                "test": "Inspect firewall rules",
+                "information_gain": 1.0,
+                "estimated_cost": 2,
+                "score": 0.5
+            }
+        ]
+    },
+    {
+        "report_id": 46,
+        "server": "DNS",
+        "category": "SERVICE",
+        "remaining_causes": null,
+        "recommended_test": {
+            "test": "Check service status",
+            "information_gain": 0.9183,
+            "estimated_cost": 1,
+            "score": 0.9183
+        },
+        "ranked_tests": [
+            {
+                "test": "Check service status",
+                "information_gain": 0.9183,
+                "estimated_cost": 1,
+                "score": 0.9183
+            },
+            {
+                "test": "Inspect firewall rules",
+                "information_gain": 0.9183,
+                "estimated_cost": 2,
+                "score": 0.4591
+            },
+            {
+                "test": "Inspect application logs",
+                "information_gain": 0.9183,
+                "estimated_cost": 2,
+                "score": 0.4591
+            }
+        ]
+    },
+    {
+        "report_id": 47,
+        "server": "SSH",
+        "category": "SERVICE",
+        "remaining_causes": [
+            "Stopped service",
+            "Firewall filtering"
+        ],
+        "recommended_test": {
+            "test": "Check service status",
+            "information_gain": 1.0,
+            "estimated_cost": 1,
+            "score": 1.0
+        },
+        "ranked_tests": [
+            {
+                "test": "Check service status",
+                "information_gain": 1.0,
+                "estimated_cost": 1,
+                "score": 1.0
+            },
+            {
+                "test": "Inspect firewall rules",
+                "information_gain": 1.0,
+                "estimated_cost": 2,
+                "score": 0.5
+            }
+        ]
+    },
+    {
+        "report_id": 48,
+        "server": "SSH",
+        "category": "CONNECTIVITY",
+        "remaining_causes": null,
+        "recommended_test": {
+            "test": "Inspect host route",
+            "information_gain": 0.9183,
+            "estimated_cost": 1,
+            "score": 0.9183
+        },
+        "ranked_tests": [
+            {
+                "test": "Inspect host route",
+                "information_gain": 0.9183,
+                "estimated_cost": 1,
+                "score": 0.9183
+            },
+            {
+                "test": "Inspect neighbor table",
+                "information_gain": 0.9183,
+                "estimated_cost": 1,
+                "score": 0.9183
+            },
+            {
+                "test": "Check target VM status",
+                "information_gain": 0.9183,
+                "estimated_cost": 2,
+                "score": 0.4591
+            }
+        ]
+    },
+    {
+        "report_id": 49,
+        "server": "SSH",
+        "category": "ICMP",
+        "remaining_causes": null,
+        "recommended_test": {
+            "test": "Check ICMP kernel settings",
+            "information_gain": 0.9183,
+            "estimated_cost": 1,
+            "score": 0.9183
+        },
+        "ranked_tests": [
+            {
+                "test": "Check ICMP kernel settings",
+                "information_gain": 0.9183,
+                "estimated_cost": 1,
+                "score": 0.9183
+            },
+            {
+                "test": "Inspect firewall rules",
+                "information_gain": 0.9183,
+                "estimated_cost": 2,
+                "score": 0.4591
+            },
+            {
+                "test": "Repeat ICMP probe",
+                "information_gain": 0.9183,
+                "estimated_cost": 3,
+                "score": 0.3061
+            }
+        ]
+    }
+]

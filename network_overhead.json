@@ -1,0 +1,14 @@
+{
+    "basic": {
+        "rx_bytes": 816,
+        "tx_bytes": 866,
+        "rx_packets": 9,
+        "tx_packets": 10
+    },
+    "full": {
+        "rx_bytes": 3037,
+        "tx_bytes": 2941,
+        "rx_packets": 32,
+        "tx_packets": 37
+    }
+}

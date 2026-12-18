@@ -1,0 +1,18 @@
+{
+    "method": "Manual command execution",
+    "environment": "Healthy SNA-NET laboratory",
+    "commands": [
+        "ping WEB",
+        "ping DNS",
+        "ping SSH",
+        "curl HTTP",
+        "dig DNS",
+        "nc SSH port"
+    ],
+    "total_commands": 6,
+    "trials": 1,
+    "execution_time_seconds": 7.425,
+    "basic_automated_mean_seconds": 6.46,
+    "full_automated_mean_seconds": 23.66,
+    "limitation": "Manual command execution time only. Human interpretation and fault localization time were not measured."
+}

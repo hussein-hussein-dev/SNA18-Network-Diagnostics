@@ -1,0 +1,4 @@
+zone "sna.test" {
+    type master;
+    file "/etc/bind/db.sna.test";
+};

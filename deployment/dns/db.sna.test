@@ -1,0 +1,12 @@
+$TTL 3600
+@ IN SOA dns.sna.test. admin.sna.test. (
+    2026121301
+    3600
+    1800
+    604800
+    3600
+)
+@   IN NS dns.sna.test.
+dns IN A 192.168.50.20
+web IN A 192.168.50.10
+ssh IN A 192.168.50.30
